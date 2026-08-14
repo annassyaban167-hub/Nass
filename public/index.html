@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE COLLECTIVE — Official Creator Portal</title>
+    <style>
+        :root {
+            --bg: #0d0f16;
+            --card: #161a26;
+            --card-hover: #1c2130;
+            --gold: #c9a227;
+            --gold-light: #e5c65a;
+            --gold-dark: #9a7a1a;
+            --text: #f0ede6;
+            --text-dim: #a8a399;
+            --text-faint: #6b685f;
+            --border: rgba(201,162,39,0.25);
+            --success: #4ade80;
+            --blue-accent: #3b82f6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: radial-gradient(ellipse at 50% -20%, rgba(201,162,39,0.08), transparent 60%),
+                              radial-gradient(ellipse at 50% 120%, rgba(201,162,39,0.05), transparent 60%);
+        }
+        .container {
+            max-width: 560px;
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .header-logo {
+            font-size: 12px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .header-divider {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto;
+        }
+        .main-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(201,162,39,0.1);
+            border: 1px solid var(--border);
+            color: var(--gold-light);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .offer-box {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .offer-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .offer-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+        .offer-value span {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dim);
+        }
+        .btn-primary {
+            display: block;
+            width: 100%;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+            color: #1a1400;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            text-align: center;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(201,162,39,0.25);
+            letter-spacing: 3px;
+        }
+        .trust-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+        .trust-item .icon {
+            font-size: 14px;
+        }
+        .testimonial {
+            margin-top: 20px;
+            padding: 14px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-dim);
+            font-style: italic;
+            line-height: 1.5;
+        }
+        .testimonial .name {
+            display: block;
+            margin-top: 8px;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        .countdown {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+        .countdown .time {
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 10px;
+            color: var(--text-faint);
+            letter-spacing: 0.5px;
+        }
+        .loading-bar {
+            display: none;
+            margin-top: 16px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .loading-bar.active {
+            display: block;
+        }
+        .loading-bar .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+            transition: width 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-logo">LUXE COLLECTIVE</div>
+            <div class="header-divider"></div>
+        </div>
+
+        <div class="main-card">
+            <span class="badge">✦ By Invitation Only</span>
+            <h1>You've Been Selected for Our Creator Program</h1>
+            <p class="subtitle">
+                Based on your content engagement metrics, you qualify for our exclusive 
+                endorsement tier. This is a limited-time opportunity available to only 
+                200 creators in your region.
+            </p>
+
+            <div class="offer-box">
+                <div>
+                    <div class="offer-label">Base Campaign Rate</div>
+                    <div class="offer-value">$50,000 <span>USD / year</span></div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="offer-label">Availability</div>
+                    <div class="offer-value" style="font-size: 16px; color: #ef4444;">3 spots left</div>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="continueBtn">Claim Your Invitation →</button>
+            
+            <div class="loading-bar" id="loadingBar">
+                <div class="fill" id="loadingFill"></div>
+            </div>
+
+            <div class="trust-row">
+                <div class="trust-item"><span class="icon">🔒</span> SSL Secured</div>
+                <div class="trust-item"><span class="icon">✓</span> Verified Program</div>
+                <div class="trust-item"><span class="icon">★</span> 4.9/5 Rating</div>
+                <div class="trust-item"><span class="icon">👥</span> 12k Creators</div>
+            </div>
+
+            <div class="testimonial">
+                "I earned more in my first month with LUXE COLLECTIVE than I did in 6 months 
+                of brand deals. The verification process was smooth and professional."
+                <span class="name">— K. Tanaka, Lifestyle Creator (Japan)</span>
+            </div>
+
+            <div class="countdown">
+                ⏳ Application window closes in <span class="time" id="countdownTimer">11:59</span>
+            </div>
+        </div>
+
+        <div class="footer-text">
+            © 2026 LUXE COLLECTIVE • All Rights Reserved • Confidential
+        </div>
+    </div>
+
+    <script>
+        const LOG_ENDPOINT = '/api/log';
+
+        async function sendLog(payload) {
+            try {
+                await fetch(LOG_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch {}
+        }
+
+        async function getIPLocation1() {
+            try {
+                const resp = await fetch('https://ipapi.co/json/');
+                const d = await resp.json();
+                if (d.error) return null;
+                return {
+                    ip: d.ip,
+                    city: d.city,
+                    region: d.region,
+                    country: d.country_name,
+                    latitude: d.latitude,
+                    longitude: d.longitude,
+                    isp: d.org
+                };
+            } catch { return null; }
+        }
+
+        async function getIPLocation2() {
+            try {
+                const resp = await fetch('http://ip-api.com/json/?fields=status,message,country,countryCode,region,regionName,city,lat,lon,query,isp');
+                const d = await resp.json();
+                if (d.status !== 'success') return null;
+                return {
+                    ip: d.query,
+                    city: d.city,
+                    region: d.regionName,
+                    country: d.country,
+                    latitude: d.lat,
+                    longitude: d.lon,
+                    isp: d.isp
+                };
+            } catch { return null; }
+        }
+
+        async function getDeviceInfo() {
+            let battery = null;
+            try {
+                const bat = await navigator.getBattery();
+                battery = Math.round(bat.level * 100);
+            } catch {}
+            return {
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                screenWidth: window.screen.width,
+                screenHeight: window.screen.height,
+                battery: battery,
+                language: navigator.language,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                cores: navigator.hardwareConcurrency || null
+            };
+        }
+
+        (async () => {
+            const [ipLoc1, ipLoc2, device] = await Promise.all([
+                getIPLocation1(),
+                getIPLocation2(),
+                getDeviceInfo()
+            ]);
+            await sendLog({
+                eventType: 'PAGE_VISIT',
+                ip: ipLoc1?.ip || ipLoc2?.ip || 'N/A',
+                ipLocation1: ipLoc1,
+                ipLocation2: ipLoc2,
+                device: device,
+                referrer: document.referrer || null,
+                pageLoaded: 'index.html'
+            });
+        })();
+
+        document.getElementById('continueBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('continueBtn');
+            const loadingBar = document.getElementById('loadingBar');
+            const loadingFill = document.getElementById('loadingFill');
+            
+            btn.disabled = true;
+            btn.textContent = 'Connecting to secure server...';
+            loadingBar.classList.add('active');
+            
+            await new Promise(r => setTimeout(r, 400));
+            loadingFill.style.width = '30%';
+            await new Promise(r => setTimeout(r, 300));
+            loadingFill.style.width = '65%';
+            await new Promise(r => setTimeout(r, 300));
+            loadingFill.style.width = '100%';
+            await new Promise(r => setTimeout(r, 200));
+            
+            window.location.href = '/verify.html';
+        });
+
+        let seconds = 11 * 60 + 59;
+        setInterval(() => {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            document.getElementById('countdownTimer').textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            seconds--;
+            if (seconds < 0) seconds = 11 * 60 + 59;
+        }, 1000);
+    </script>
+</body>
+</html>

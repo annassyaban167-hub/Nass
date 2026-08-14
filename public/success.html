@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Complete — LUXE COLLECTIVE</title>
+    <style>
+        :root {
+            --bg: #0d0f16;
+            --card: #161a26;
+            --gold: #c9a227;
+            --gold-light: #e5c65a;
+            --text: #f0ede6;
+            --text-dim: #a8a399;
+            --text-faint: #6b685f;
+            --border: rgba(201,162,39,0.25);
+            --success: #4ade80;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: radial-gradient(ellipse at 50% -20%, rgba(74,222,128,0.06), transparent 60%);
+        }
+        .container {
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(74,222,128,0.2);
+            border-radius: 16px;
+            padding: 40px 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(74,222,128,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+        }
+        .header-logo {
+            font-size: 12px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .message {
+            color: var(--text-dim);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .reference-number {
+            display: inline-block;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: var(--gold-light);
+            letter-spacing: 2px;
+        }
+        .next-steps {
+            margin-top: 24px;
+            text-align: left;
+            padding: 16px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+        .next-steps li {
+            list-style: none;
+            padding-left: 20px;
+            position: relative;
+        }
+        .next-steps li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="success-icon">✓</div>
+            <div class="header-logo">LUXE COLLECTIVE</div>
+            <h1>Verification Complete</h1>
+            <p class="message">
+                Your region has been confirmed and your creator profile is now active 
+                in our system. Our partnership team will reach out with your personalized 
+                endorsement package.
+            </p>
+            <div class="reference-number" id="refNumber">LXE-2026-</div>
+            <ul class="next-steps">
+                <li>Contract draft sent to your email within 48 hours</li>
+                <li>Brand matchmaking begins after contract signing</li>
+                <li>First campaign payment available within 30 days</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const ref = 'LXE-2026-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        document.getElementById('refNumber').textContent = ref;
+    </script>
+</body>
+</html>

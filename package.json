@@ -1,0 +1,12 @@
+{
+  "name": "Promotion",
+  "version": "1.0.0",
+  "description": "My Promotion",
+  "main": "api/log.js",
+  "scripts": {
+    "build": "echo 'no build step needed'"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  }
+}
